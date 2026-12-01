@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#0f1220; --bg2:#171b30; --card:#1e2340; --line:#2b3158;
-  --text:#eef0ff; --mute:#8d93bd; --red:#ff4d5e; --gold:#ffcb3d; --green:#37d67a;
+  --text:#eef0ff; --mute:#8d93bd; --red:#9b6bff; --gold:#ffcb3d; --green:#37d67a;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);
@@ -24,22 +24,22 @@ header{position:sticky;top:0;z-index:5;
 .top{display:flex;align-items:center;gap:12px}
 .back{flex:none;width:34px;height:34px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--text);text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;line-height:1}
 .ball{width:34px;height:34px;border-radius:50%;flex:none;
-  background:linear-gradient(180deg,var(--red) 0 46%,#222 46% 54%,#f5f5f5 54%);
+  background:linear-gradient(180deg,#ff4d5e 0 46%,#222 46% 54%,#f5f5f5 54%);
   border:2px solid #222;position:relative;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
 .ball::after{content:"";position:absolute;inset:50% auto auto 50%;width:12px;height:12px;
   transform:translate(-50%,-50%);border-radius:50%;background:#f5f5f5;border:2.5px solid #222}
-h1{font-size:19px;line-height:1.1;margin:0;font-weight:800;letter-spacing:.3px}
+h1{min-width:0;font-size:19px;line-height:1.1;margin:0;font-weight:800;letter-spacing:.3px}
 h1 small{display:block;font-size:11px;font-weight:600;color:var(--mute);letter-spacing:1.4px;text-transform:uppercase;margin-top:3px}
-.count{margin-left:auto;text-align:right;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.count{margin-left:auto;text-align:right;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
 .count span{color:var(--mute);font-weight:600;font-size:14px}
 .bar{height:6px;border-radius:99px;background:var(--card);margin:10px 0 10px;overflow:hidden}
 .bar>i{display:block;height:100%;width:0;border-radius:99px;
-  background:linear-gradient(90deg,var(--red),var(--gold));transition:width .35s ease}
+  background:linear-gradient(90deg,var(--red),#58c8ff);transition:width .35s ease}
 .controls{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;color:var(--mute);font:inherit;font-size:13px;font-weight:700;
   padding:7px 12px;border-radius:9px;min-height:34px}
-.seg button.on{background:var(--red);color:#fff;box-shadow:0 2px 8px rgba(255,77,94,.4)}
+.seg button.on{background:var(--red);color:#fff;box-shadow:0 2px 8px rgba(155,107,255,.45)}
 .seg.f button.on[data-v="have"]{background:var(--green);color:#06210f;box-shadow:0 2px 8px rgba(55,214,122,.35)}
 .seg.f button.on[data-v="missing"]{background:#434a7a;color:#fff;box-shadow:none}
 main{padding:12px 10px 90px}
@@ -87,7 +87,7 @@ main{padding:12px 10px 90px}
   <div class="top">
     <a class="back" href="./" aria-label="Home">‹</a>
     <div class="ball"></div>
-    <h1>Koffing &amp; Weezing<small>Every English card · #109–110</small></h1>
+    <h1>Koffing &amp; Weezing<small>Every English card</small></h1>
     <div class="count"><b id="n">0</b><span id="tot"> / 0</span></div>
   </div>
   <div class="bar"><i id="pb"></i></div>
