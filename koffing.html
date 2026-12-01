@@ -101,9 +101,9 @@ main{padding:12px 10px 90px}
       <button data-v="new">Newest</button>
     </div>
     <div class="seg f" id="flt" style="width:100%;justify-content:stretch">
-      <button data-v="all" class="on" style="flex:1">All</button>
+      <button data-v="missing" class="on" style="flex:1">Missing</button>
       <button data-v="have" style="flex:1">Have</button>
-      <button data-v="missing" style="flex:1">Missing</button>
+      <button data-v="all" style="flex:1">All</button>
     </div>
   </div>
 </header>
@@ -136,7 +136,7 @@ const store = {
 const $ = id => document.getElementById(id);
 let cards = {};                                  // "109" / "110" -> [entries]
 let have  = new Set(store.get(K_HAVE) || []);    // card ids
-let species = "109", sortBy = "old", filter = "all", current = null;
+let species = "109", sortBy = "old", filter = "missing", current = null;
 
 async function getJSON(params){
   const u = API + "?" + new URLSearchParams(params);
@@ -194,7 +194,7 @@ function render(){
   const list = visible();
   const frag = document.createDocumentFragment(); list.forEach(c=>frag.appendChild(tile(c))); g.appendChild(frag);
   $("state").innerHTML = list.length ? "" :
-    (filter==="have" ? "No cards collected yet.<br>Tap a card in <b>All</b> to mark it as Have." : "Nothing missing — you have every card! 🎉");
+    (filter==="have" ? "No cards collected yet.<br>Tap a card in <b>Missing</b> to mark it as Have." : "Nothing missing — you have every card! 🎉");
   updateStats();
 }
 function updateStats(){

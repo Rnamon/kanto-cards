@@ -97,9 +97,9 @@ main{padding:12px 10px 90px}
       <button data-v="az">A – Z</button>
     </div>
     <div class="seg f" id="flt">
-      <button data-v="all" class="on">All</button>
+      <button data-v="missing" class="on">Missing</button>
       <button data-v="have">Have</button>
-      <button data-v="missing">Missing</button>
+      <button data-v="all">All</button>
     </div>
   </div>
 </header>
@@ -135,7 +135,7 @@ const store = {
 const $ = id => document.getElementById(id);
 let cards = {};                         // dex number -> {id,small,large,set,date,num}
 let have  = new Set(store.get(K_HAVE) || []);
-let sortBy = "num", filter = "all", current = null;
+let sortBy = "num", filter = "missing", current = null;
 
 /* ---------- data loading ---------- */
 async function getJSON(params){
@@ -210,7 +210,7 @@ function render(){
   const list = visible();
   const frag = document.createDocumentFragment(); list.forEach(n=>frag.appendChild(tile(n))); g.appendChild(frag);
   $("state").innerHTML = list.length ? "" :
-    (filter==="have" ? "No cards collected yet.<br>Tap a card in <b>All</b> to mark it as Have." : "Nothing missing — you caught them all! 🎉");
+    (filter==="have" ? "No cards collected yet.<br>Tap a card in <b>Missing</b> to mark it as Have." : "Nothing missing — you caught them all! 🎉");
   updateStats();
 }
 function updateStats(){
